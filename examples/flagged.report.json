@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "unique_events": 2,
+    "retransmissions": 0,
+    "conflicts": 1,
+    "missing_events": 1,
+    "reordered": 0,
+    "out_of_range": 0
+  },
+  "details": {
+    "gaps": [
+      {
+        "stream": "s",
+        "first": 2,
+        "last": 2
+      }
+    ],
+    "conflicts": [
+      {
+        "stream": "s",
+        "seq": 1,
+        "arrival": 1,
+        "first_digest": "5041bf1f713df204784353e82f6a4a535931cb64f1f4b4a5aeaffcb720918b22",
+        "other_digest": "5e2b030a4a0f1582d78c0fd9924511cd6b1f2df9879e574f5ea1406c94052418"
+      }
+    ],
+    "out_of_range": [],
+    "reordered": []
+  }
+}

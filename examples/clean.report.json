@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "unique_events": 3,
+    "retransmissions": 1,
+    "conflicts": 0,
+    "missing_events": 0,
+    "reordered": 1,
+    "out_of_range": 0
+  },
+  "details": {
+    "gaps": [],
+    "conflicts": [],
+    "out_of_range": [],
+    "reordered": [
+      {
+        "stream": "s",
+        "seq": 2,
+        "arrival": 3
+      }
+    ]
+  }
+}

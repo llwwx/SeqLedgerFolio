@@ -1,0 +1,34 @@
+{
+  "ranges": {
+    "s": [
+      1,
+      3
+    ]
+  },
+  "events": [
+    {
+      "stream": "s",
+      "seq": 1,
+      "payload": {
+        "x": 1
+      }
+    },
+    {
+      "stream": "s",
+      "seq": 1,
+      "payload": {
+        "x": 1
+      }
+    },
+    {
+      "stream": "s",
+      "seq": 3,
+      "payload": 3
+    },
+    {
+      "stream": "s",
+      "seq": 2,
+      "payload": 2
+    }
+  ]
+}
