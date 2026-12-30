@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="SeqLedgerFolio · 各事件流重复传输、冲突、乱序与压缩缺口区间" width="100%">
-
-**发生断流或重传冲突时，找出每条事件流的恢复位置。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+<img src="assets/banner.zh-CN.svg" alt="SeqLedgerFolio · 事件流应该从哪里恢复？" width="100%">
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/SeqLedgerFolio/actions/workflows/ci.yml)
 
-[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
-
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+**检查事件流中的缺口、内容冲突和乱序到达，找出各条流需要开始重放的序号。**
+
+[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+
+## 一分钟试跑
 
 流 `s` 的序号 1 出现两种载荷。流 `t` 已收到 0 和 2，却缺少 1。两条流都应从 1 开始核对，原因各不相同。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python seqledgerfolio.py examples/resume.json --json
 ```
 
 [输入](examples/resume.json) → [完整报告](examples/resume.report.json)，`REVIEW`，退出码 `1`。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 报告中的 `summary`
 
@@ -36,6 +39,12 @@ python seqledgerfolio.py examples/resume.json --json
 }
 ```
 
+</details>
+
+<img src="assets/concept.zh-CN.svg" alt="s 在序号 1 出现内容冲突，t 则缺少序号 1。两条流都从 1 恢复，原因各不相同。" width="100%">
+
+> 确认检查点前，先解决 s 中的内容冲突。t 可保留序号 0，再补取缺少的序号 1。
+
 ## 如何使用恢复位置
 
 设置 `checkpoints: true` 后查看 `details.checkpoints`。从各流声明的起始序号出发，`contiguous_through` 表示载荷一致且连续的最后一个序号。起始项就有问题时该值为 `null`。整条流完整时，`resume_at` 和 `reason` 均为 `null`。按最早的问题序号决定恢复位置，与到达顺序无关。
@@ -48,7 +57,9 @@ python seqledgerfolio.py examples/resume.json --json
 - 序号缺失。
 - 迟到事件看似丢失。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · missing_events" width="100%">
+## 工作原理
+
+按流和序号建立索引。同一序号的载荷经 JSON 规范化后完全相同才算重传，否则视为冲突。缺失序号以闭区间表示，不展开巨大缺口。按到达顺序出现的序号回退单独计数。
 
 ## 快速开始
 
@@ -66,11 +77,7 @@ seqledgerfolio examples/clean.json --json
 seqledgerfolio examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="SeqLedgerFolio 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-按流和序号建立索引。同一序号的载荷经 JSON 规范化后完全相同才算重传，否则视为冲突。缺失序号以闭区间表示，不展开巨大缺口。按到达顺序出现的序号回退单独计数。
+<img src="assets/demo.zh-CN.svg" alt="SeqLedgerFolio 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -156,6 +163,8 @@ seqledgerfolio [-h] [--version] [--json] input
 序号起点和完整的预期范围由调用方声明。载荷中的元数据也参与重传判定。检查不能证明整个分布式系统的一致性。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

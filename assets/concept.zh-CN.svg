@@ -1,38 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>SeqLedgerFolio · 重传掩盖内容冲突。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">重传掩盖内容冲突。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">missing_events</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">unique_events</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">retransmissions</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">missing_events</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">unique_events</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="264.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">retransmissions</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">事件流应该从哪里恢复？</title>
+<desc id="desc">s 在序号 1 出现内容冲突，t 则缺少序号 1。两条流都从 1 恢复，原因各不相同。</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#101922" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#d9f2f6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >两条流均从序号 1 恢复</text>
+<text x="1156.0" y="54.0" fill="#a9bec3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >resume.json</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#3a474f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="240.0" y="131.0" fill="#a9bec3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="middle" letter-spacing="1.7" xml:space="preserve" >#0</text>
+<text x="415.0" y="131.0" fill="#a9bec3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="middle" letter-spacing="1.7" xml:space="preserve" >#1</text>
+<text x="590.0" y="131.0" fill="#a9bec3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="middle" letter-spacing="1.7" xml:space="preserve" >#2</text>
+<text x="765.0" y="131.0" fill="#a9bec3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="middle" letter-spacing="1.7" xml:space="preserve" >#3</text>
+<text x="1008.0" y="131.0" fill="#a9bec3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="middle" letter-spacing="1.7" xml:space="preserve" >首个阻塞原因</text>
+<text x="70.0" y="207.0" fill="#d9f2f6" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="26.00" font-weight="640" text-anchor="start" letter-spacing="0" xml:space="preserve" >s</text>
+<path d="M415.00 199.00 L765.00 199.00" fill="none" stroke="#3a474f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="402.00" cy="199.00" r="22.00" fill="#453738" stroke="#ffa386" stroke-width="2" />
+<circle cx="428.00" cy="199.00" r="22.00" fill="#453738" stroke="#ffa386" stroke-width="2" />
+<g transform="translate(415 199) rotate(0) scale(1.2)">
+<path d="M-7 -7 L7 7 M-7 7 L7 -7" fill="none" stroke="#ffa386" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<circle cx="590.00" cy="199.00" r="26.00" fill="#101922" stroke="#9cbaff" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="590.0" y="207.0" fill="#9cbaff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="680" text-anchor="middle" letter-spacing="0" xml:space="preserve" >?</text>
+<circle cx="765.00" cy="199.00" r="23.00" fill="#78d9d1" stroke="none" stroke-width="1" />
+<text x="765.0" y="207.0" fill="#101922" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="700" text-anchor="middle" letter-spacing="0" xml:space="preserve" >3</text>
+<rect x="887.00" y="175.00" width="242.00" height="48.00" rx="9" fill="#2d2a2e" stroke="none" stroke-width="1" />
+<text x="1008.0" y="206.5" fill="#ffa386" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >内容冲突</text>
+<text x="70.0" y="308.0" fill="#d9f2f6" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="26.00" font-weight="640" text-anchor="start" letter-spacing="0" xml:space="preserve" >t</text>
+<path d="M240.00 300.00 L590.00 300.00" fill="none" stroke="#3a474f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="240.00" cy="300.00" r="23.00" fill="#78d9d1" stroke="none" stroke-width="1" />
+<text x="240.0" y="308.0" fill="#101922" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="700" text-anchor="middle" letter-spacing="0" xml:space="preserve" >0</text>
+<circle cx="415.00" cy="300.00" r="26.00" fill="#101922" stroke="#9cbaff" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="415.0" y="308.0" fill="#9cbaff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="680" text-anchor="middle" letter-spacing="0" xml:space="preserve" >?</text>
+<circle cx="590.00" cy="300.00" r="23.00" fill="#78d9d1" stroke="none" stroke-width="1" />
+<text x="590.0" y="308.0" fill="#101922" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="700" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2</text>
+<rect x="887.00" y="276.00" width="242.00" height="48.00" rx="9" fill="#212c3d" stroke="none" stroke-width="1" />
+<text x="1008.0" y="307.5" fill="#9cbaff" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22.00" font-weight="670" text-anchor="middle" letter-spacing="0" xml:space="preserve" >事件缺失</text>
+<rect x="361.00" y="150.00" width="108.00" height="197.00" rx="18" fill="none" stroke="#d9f2f6" stroke-width="1.8" />
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#d9f2f6" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#101922" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >只有 t 的连续前缀到达序号 0</text>
+<text x="1154.0" y="413.0" fill="#101922" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >resume_at   1</text>
 </svg>

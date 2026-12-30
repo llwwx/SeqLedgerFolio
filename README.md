@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="SeqLedgerFolio · Reconcile per-stream sequence numbers without discarding conflicting retransmissions." width="100%">
-
-**Find where each event stream can resume after gaps or conflicting retries.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+<img src="assets/banner.svg" alt="SeqLedgerFolio · Where can the stream resume?" width="100%">
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/SeqLedgerFolio/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
-
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+**Find event gaps, conflicting repeats and out-of-order arrivals, then locate the first sequence number to replay in each stream.**
+
+[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 Stream `s` has two different payloads for sequence 1. Stream `t` has 0 and 2 but lacks 1. Both should resume at 1, for different reasons.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python seqledgerfolio.py examples/resume.json --json
 ```
 
 [Input](examples/resume.json) → [Full report](examples/resume.report.json) · `REVIEW` · exit `1`.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Reported `summary`
 
@@ -36,6 +39,12 @@ Reported `summary`
 }
 ```
 
+</details>
+
+<img src="assets/concept.svg" alt="Stream s has conflicting payloads at 1. Stream t is missing 1. Both resume at 1, for different reasons." width="100%">
+
+> Resolve the conflicting payload in s before accepting a checkpoint. In t, retain sequence 0 and request the missing event at 1.
+
 ## Reading a checkpoint
 
 Set `checkpoints: true` and inspect `details.checkpoints`. Starting from each declared first sequence, `contiguous_through` gives the last consecutive sequence with a single consistent payload. It is null when the first item is unresolved. `resume_at` and `reason` are null for a complete stream. The earliest conflict or gap wins, regardless of arrival order.
@@ -48,7 +57,9 @@ Set `checkpoints: true` and inspect `details.checkpoints`. Starting from each de
 - A sequence number is missing.
 - Late arrival looks like data loss.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · missing_events" width="100%">
+## How it works
+
+Index each (stream,sequence). Identical canonical payloads are benign retransmissions; divergent payloads are conflicts. Compress missing sequence intervals against declared expected inclusive range and separately count arrival-order regressions.
 
 ## Quick start
 
@@ -66,11 +77,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 seqledgerfolio examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="SeqLedgerFolio terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Index each (stream,sequence). Identical canonical payloads are benign retransmissions; divergent payloads are conflicts. Compress missing sequence intervals against declared expected inclusive range and separately count arrival-order regressions.
+<img src="assets/demo.svg" alt="SeqLedgerFolio terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -156,6 +163,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Not a distributed consistency proof. Benign repetitions include metadata-identical payloads only; sequence origin and complete expected range supplied by caller.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
