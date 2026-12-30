@@ -70,7 +70,7 @@ seqledgerfolio examples/flagged.json
 
 ## 工作原理
 
-ranges 为每条流声明含端点的非负序号范围。events 包含 stream、seq 和 payload，区分同内容重传、冲突与乱序，以区间记录缺口。可指定 reject_reordering。
+按流和序号建立索引。同一序号的载荷经 JSON 规范化后完全相同才算重传，否则视为冲突。缺失序号以闭区间表示，不展开巨大缺口。按到达顺序出现的序号回退单独计数。
 
 ## 集成示例
 
@@ -115,7 +115,7 @@ seqledgerfolio examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`ranges` 将每条流映射到包含两端的非负整数范围 `[first, last]`。`events` 的每条记录包含 `stream`、`seq` 和 JSON 载荷 `payload`。可选布尔值 `reject_reordering` 控制是否因乱序触发复核。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -153,7 +153,7 @@ seqledgerfolio [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-完整性依赖声明的起止范围。
+序号起点和完整的预期范围由调用方声明。载荷中的元数据也参与重传判定。检查不能证明整个分布式系统的一致性。
 
 ## 开发验证
 
