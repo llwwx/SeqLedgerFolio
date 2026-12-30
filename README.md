@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="SeqLedgerFolio · Reconcile per-stream sequence numbers without discarding conflicting retransmissions." width="100%">
 
-**Reconcile per-stream sequence numbers without discarding conflicting retransmissions.**
+**Find where each event stream can resume after gaps or conflicting retries.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,36 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Stream `s` has two different payloads for sequence 1. Stream `t` has 0 and 2 but lacks 1. Both should resume at 1, for different reasons.
+
+```bash
+python seqledgerfolio.py examples/resume.json --json
+```
+
+[Input](examples/resume.json) → [Full report](examples/resume.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{
+  "unique_events": 4,
+  "retransmissions": 0,
+  "conflicts": 1,
+  "missing_events": 2,
+  "reordered": 0,
+  "out_of_range": 0,
+  "contiguous_events": 1
+}
+```
+
+## Reading a checkpoint
+
+Set `checkpoints: true` and inspect `details.checkpoints`. Starting from each declared first sequence, `contiguous_through` gives the last consecutive sequence with a single consistent payload. It is null when the first item is unresolved. `resume_at` and `reason` are null for a complete stream. The earliest conflict or gap wins, regardless of arrival order.
+
+`contiguous_events` sums the prefix lengths across streams. Matching retransmissions do not inflate this number. Out-of-range events and the independent reordering policy can still trigger review. No events are acknowledged or replayed.
 
 ## Why SeqLedgerFolio?
 

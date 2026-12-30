@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="SeqLedgerFolio · 各事件流重复传输、冲突、乱序与压缩缺口区间" width="100%">
 
-**各事件流重复传输、冲突、乱序与压缩缺口区间**
+**发生断流或重传冲突时，找出每条事件流的恢复位置。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,36 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+流 `s` 的序号 1 出现两种载荷。流 `t` 已收到 0 和 2，却缺少 1。两条流都应从 1 开始核对，原因各不相同。
+
+```bash
+python seqledgerfolio.py examples/resume.json --json
+```
+
+[输入](examples/resume.json) → [完整报告](examples/resume.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{
+  "unique_events": 4,
+  "retransmissions": 0,
+  "conflicts": 1,
+  "missing_events": 2,
+  "reordered": 0,
+  "out_of_range": 0,
+  "contiguous_events": 1
+}
+```
+
+## 如何使用恢复位置
+
+设置 `checkpoints: true` 后查看 `details.checkpoints`。从各流声明的起始序号出发，`contiguous_through` 表示载荷一致且连续的最后一个序号。起始项就有问题时该值为 `null`。整条流完整时，`resume_at` 和 `reason` 均为 `null`。按最早的问题序号决定恢复位置，与到达顺序无关。
+
+`contiguous_events` 汇总各流连续前缀的长度。同内容重传不重复计数。越界事件和独立的乱序策略仍可能触发复核。工具不会确认或重放事件。
 
 ## 为什么用 SeqLedgerFolio
 

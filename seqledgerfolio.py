@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Reconcile per-stream sequence numbers without discarding conflicting retransmissions."""
 
 from __future__ import annotations
 
@@ -44,6 +44,13 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
@@ -52,8 +59,38 @@ PROJECT = "SeqLedgerFolio"
 TAGLINE = "Reconcile per-stream sequence numbers without discarding conflicting retransmissions."
 
 
+def _checkpoints(ranges, gaps, conflicts):
+    """Locate the first unresolved sequence without expanding sparse ranges."""
+    blocked = {}
+    for entry in gaps:
+        blocked.setdefault(entry["stream"], (entry["first"], "missing"))
+    for entry in conflicts:
+        key = entry["stream"]
+        seq = entry["seq"]
+        if key not in blocked or seq < blocked[key][0]:
+            blocked[key] = (seq, "conflict")
+    positions = []
+    covered = 0
+    for stream, (first, last) in sorted(ranges.items()):
+        seq, reason = blocked.get(stream, (None, None))
+        end = last if seq is None else seq - 1
+        covered += end - first + 1
+        positions.append(
+            {
+                "stream": stream,
+                "contiguous_through": end if end >= first else None,
+                "resume_at": seq,
+                "reason": reason,
+            }
+        )
+    return positions, covered
+
+
 def analyze(data, base_dir):
     ranges = data["ranges"]
+    checkpoints = data.get("checkpoints", False)
+    if not isinstance(checkpoints, bool):
+        raise ValueError("checkpoints must be boolean")
     strict = data.get("reject_reordering", False)
     if not isinstance(ranges, dict) or not ranges or not isinstance(strict, bool):
         raise ValueError("invalid policy")
@@ -110,7 +147,7 @@ def analyze(data, base_dir):
         if cursor <= b:
             gaps.append({"stream": k, "first": cursor, "last": b})
             missing += b - cursor + 1
-    return report(
+    result = report(
         not (missing or conflict or outside or (strict and reorders)),
         {
             "unique_events": sum(map(len, grouped.values())),
@@ -122,6 +159,11 @@ def analyze(data, base_dir):
         },
         {"gaps": gaps, "conflicts": conflict, "out_of_range": outside, "reordered": reorders},
     )
+    if checkpoints:
+        positions, covered = _checkpoints(ranges, gaps, conflict)
+        result["details"]["checkpoints"] = positions
+        result["summary"]["contiguous_events"] = covered
+    return result
 
 
 def main(argv=None):
@@ -135,12 +177,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
